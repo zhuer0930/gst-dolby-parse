@@ -1,0 +1,9 @@
+#ifndef CONFIG_H
+#define CONFIG_H
+
+#define PACKAGE "gst-dolby-parse"
+#define PACKAGE_VERSION "@PROJECT_VERSION@"
+#define GST_PACKAGE_NAME "GStreamer Dolby Parse Plugin"
+#define GST_PACKAGE_ORIGIN "https://github.com/dolby"
+
+#endif /* CONFIG_H */

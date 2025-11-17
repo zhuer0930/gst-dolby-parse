@@ -1,0 +1,65 @@
+//###############################################################################
+//  This program is protected under international and U.S. copyright laws as
+//  an unpublished work. This program is confidential and proprietary to the
+//  copyright owners. Reproduction or disclosure, in whole or in part, or the
+//  production of derivative works therefrom without the express permission of
+//  the copyright owners is prohibited.
+//
+//                 Copyright (C) 2023 by Dolby International AB,
+//                             All rights reserved.
+//###############################################################################
+
+cc_defaults {
+name: "libdlb_framer_defaults"
+    ,
+srcs:
+    [
+        "src/libFramer/AC3Framer.cpp",
+        "src/libFramer/AdtsFramer.cpp",
+        "src/libFramer/FramerFactory.cpp",
+        "src/libFramer/LatmFramer.cpp",
+        "src/libFramer/LoasFramer.cpp",
+        "src/libFramer/ParsingHelpers.cpp",
+        "src/libFramer/PcmFramer.cpp",
+        "src/libFramer/TransferFramer.cpp",
+    ],
+local_include_dirs:
+    [
+        "include",
+        "src",
+    ],
+export_include_dirs:
+    [
+        "include",
+        "src",
+    ],
+cflags:
+    [
+        "-Werror",
+        "-Wno-unused-parameter",
+    ],
+owner: "dolby"
+    ,
+proprietary:
+    true,
+}
+
+cc_library_static {
+name: "libdlb_framer_ms12_v2"
+    ,
+defaults:
+    ["libdlb_framer_defaults"],
+cflags:
+    [
+        "-DAC4TOC_READER_SYMBOL_PREFIX=AC4DEC",
+    ],
+srcs:
+    [
+        "src/libFramer/AC4Framer.cpp",
+        "src/libFramer/MATFramer.cpp",
+    ],
+whole_static_libs:
+    ["libdlb_ac4dec_v2.4.2"],
+compile_multilib: "32"
+    ,
+}

@@ -1,0 +1,30 @@
+cc_test {
+name: "libdlb_framer_tests"
+    ,
+
+srcs:
+    [
+        "AC3FramerTests.cpp",
+        "AC4FramerTests.cpp",
+        "FramerTests.cpp",
+        "MATFramerTests.cpp",
+        "PcmFramerTests.cpp",
+    ],
+
+static_libs:
+    [
+        "libdlb_framer_ms12_v2",
+    ],
+
+cflags:
+    [
+        "-Werror",
+        "-Wall",
+    ],
+compile_multilib: "32"
+    ,
+owner: "dolby"
+    ,
+proprietary:
+    true,
+}
